@@ -166,22 +166,62 @@
           <div class="contact-detail"><span>✉</span><div><small>Email</small><a href="mailto:gklaptopcare@gmail.com">gklaptopcare@gmail.com</a></div></div>
           <div class="contact-detail"><span>⌖</span><div><small>Visit us</small><strong>UG-3,Block B,Silver Mall, Indore, Madhya Pradesh</strong></div></div>
         </div>
-        <form class="contact-form" action="https://formsubmit.co/gklaptopcare@gmail.com" method="POST">
-          <h3>Send an Enquiry</h3>
-          <input type="hidden" name="_subject" value="New enquiry - GK Laptop Care website">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="true">
-          <input type="hidden" name="_next" value="">
-          <input type="text" name="_honey" style="display:none">
-          <label>Your Name *</label><input type="text" name="Name" placeholder="Enter your name" required>
-          <label>Email Address *</label><input type="email" name="Email" placeholder="Enter your email" required>
-          <label>Mobile Number *</label><input type="tel" name="Mobile" placeholder="Enter your mobile number" pattern="[0-9+() -]{8,18}" required>
-          <label>Service Required</label>
-          <select name="Service"><option value="">Select a service</option><option>Screen / Display</option><option>Keyboard</option><option>Motherboard</option><option>Battery</option><option>SSD / RAM Upgrade</option><option>Accessories</option><option>Other</option></select>
-          <label>Your Message *</label><textarea name="Message" rows="4" placeholder="Tell us about your laptop or requirement..." required></textarea>
-          <button class="btn btn-primary submit-btn" type="submit">Send Message <span>→</span></button>
-          <p class="form-note">Your details will be used only to respond to your enquiry.</p>
-        </form>
+        <form class="contact-form"
+      action="https://formsubmit.co/gklaptopcare@gmail.com"
+      method="POST">
+
+    <h3>Send an Enquiry</h3>
+
+    <!-- Email subject -->
+    <input type="hidden" name="_subject"
+           value="New Enquiry - GK Laptop Care Website">
+
+    <!-- Email layout -->
+    <input type="hidden" name="_template" value="table">
+
+    <!-- Spam protection -->
+    <input type="hidden" name="_captcha" value="true">
+    <input type="text" name="_honey"
+           style="display:none">
+
+    <label>Your Name *</label>
+    <input type="text" name="name"
+           placeholder="Enter your name" required>
+
+    <label>Email Address *</label>
+    <input type="email" name="email"
+           placeholder="Enter your email" required>
+
+    <label>Mobile Number *</label>
+    <input type="tel" name="mobile"
+           placeholder="Enter your mobile number"
+           pattern="[0-9+() -]{8,18}" required>
+
+    <label>Service Required</label>
+    <select name="service">
+        <option value="">Select a service</option>
+        <option>Screen / Display</option>
+        <option>Keyboard</option>
+        <option>Motherboard</option>
+        <option>Battery</option>
+        <option>SSD / RAM Upgrade</option>
+        <option>Accessories</option>
+        <option>Other</option>
+    </select>
+
+    <label>Your Message *</label>
+    <textarea name="message" rows="4"
+              placeholder="Tell us about your laptop or requirement..."
+              required></textarea>
+
+    <button class="btn btn-primary submit-btn" type="submit">
+        Send Message <span>→</span>
+    </button>
+
+    <p class="form-note">
+        Your details will be used only to respond to your enquiry.
+    </p>
+</form>
       </div>
     </section>
   </main>
