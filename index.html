@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  
 </head>
 <body>
   <div class="topbar">
@@ -166,12 +167,23 @@
           <div class="contact-detail"><span>✉</span><div><small>Email</small><a href="mailto:gklaptopcare@gmail.com">gklaptopcare@gmail.com</a></div></div>
           <div class="contact-detail"><span>⌖</span><div><small>Visit us</small><strong>UG-3,Block B,Silver Mall, Indore, Madhya Pradesh</strong></div></div>
         </div>
-        <form class="contact-form"
-      action="https://formsubmit.co/gklaptopcare@gmail.com"
-      method="POST">
+     <form class="contact-form" id="contactForm" action="https://formsubmit.co/ajax/gklaptopcare@gmail.com"  method="POST">
+      <h3>Send an Enquiry</h3>
+    <div id="formSuccess"
+     style="display:none; background:#d1fae5; color:#065f46;
+            padding:15px; border-radius:8px; margin-bottom:18px;"
+     role="status"
+     aria-live="polite">
+    <strong>✓ Thank You!</strong>
+    <p>Your enquiry has been submitted successfully.
+       We will contact you soon.</p>
+</div>
 
-    <h3>Send an Enquiry</h3>
-
+<div id="formError"
+     style="display:none; background:#fee2e2; color:#991b1b;
+            padding:15px; border-radius:8px; margin-bottom:18px;"
+     role="alert">
+</div>
     <!-- Email subject -->
     <input type="hidden" name="_subject"
            value="New Enquiry - GK Laptop Care Website">
@@ -240,5 +252,76 @@
   </button>
   <a class="floating-whatsapp" href="https://wa.me/919617234256" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">◉</a>
   <script src="js/script.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("contactForm");
+    const successMessage = document.getElementById("formSuccess");
+    const errorMessage = document.getElementById("formError");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        successMessage.style.display = "none";
+        errorMessage.style.display = "none";
+
+        const submitButton = form.querySelector(
+            'button[type="submit"]'
+        );
+
+        const originalText = submitButton.innerHTML;
+
+        submitButton.disabled = true;
+        submitButton.innerHTML = "Sending...";
+
+        try {
+            const formData = new FormData(form);
+            const dataToSend = Object.fromEntries(formData.entries());
+
+            const response = await fetch(form.action, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(dataToSend)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.success === false ||
+                result.success === "false") {
+                throw new Error(
+                    result.message || "Unable to send your enquiry."
+                );
+            }
+
+            form.reset();
+
+            successMessage.style.display = "block";
+            successMessage.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        } catch (error) {
+            errorMessage.textContent =
+                "Sorry! Your message could not be sent. Please try again or contact us on WhatsApp.";
+
+            errorMessage.style.display = "block";
+            console.error("Contact form error:", error);
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalText;
+        }
+    });
+
+});
+</script>
 </body>
 </html>
+
+<script src="js/script.js"></script>
