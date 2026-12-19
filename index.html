@@ -191,9 +191,14 @@
     <input type="hidden" name="_template" value="table">
 
     <!-- Spam protection -->
-    <input type="hidden" name="_captcha" value="true">
-    <input type="text" name="_honey"
-           style="display:none">
+    
+<input type="hidden" name="_captcha" value="true">
+
+<!-- Honeypot spam protection -->
+<input type="text" name="_honey"
+       style="display:none"
+       tabindex="-1"
+       autocomplete="off">
 
     <label>Your Name *</label>
     <input type="text" name="name"
