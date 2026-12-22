@@ -18,12 +18,14 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     {
       eyebrow: "HOME SERVICE • PICKUP & DROP",
-      title: "Laptop Repair at Your Doorstep!",
-      subtitle: "Affordable Prices",
-      text: "Get convenient laptop repair at your home at affordable prices. Pickup and drop facility is also available for added convenience. Contact us to check service availability and applicable charges.",
-      image: "images/slider-home-service.webp"
+      title: "Laptop Repair at Your Doorstep",
+      subtitle: "Pickup. Repair. Return.",
+      text: "Convenient laptop repair with pickup and drop in Indore. Contact us for availability and service charges.",
+      image: "images/slider-gk-doorstep.webp"
     }
   ];
+
+  slides.forEach(({image}) => { const preload = new Image(); preload.src = image; });
 
   let currentSlide = 0;
   let slideTimer;
@@ -49,9 +51,10 @@ document.addEventListener("DOMContentLoaded", function () {
     title.textContent = s.title;
     subtitle.textContent = s.subtitle;
     text.textContent = s.text;
-    const hero = document.querySelector(".hero");
-    if (hero) hero.style.setProperty("--hero-image", `url("${s.image}")`);
-    if (slideImage) slideImage.src = s.image;
+    if (slideImage) {
+      slideImage.src = s.image;
+      slideImage.alt = s.title;
+    }
 
     dots.forEach((dot, i) => {
       dot.classList.toggle("active", i === currentSlide);

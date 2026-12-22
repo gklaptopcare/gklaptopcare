@@ -1742,3 +1742,21 @@ nav a:hover,nav a.active {
 @media (prefers-reduced-motion: reduce) {
   .accessory-card, .product-add-success { transition: none; animation: none; }
 }
+
+/* Unified homepage slider: stable grid and proportional images */
+.hero#home {background:#091c32 !important;color:#fff;min-height:0 !important;border-bottom:1px solid #19344f;}
+.hero#home:before,.hero#home:after {display:none !important;}
+.hero#home .hero-content {display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;width:calc(100% - 48px) !important;max-width:1180px !important;height:auto !important;min-height:430px !important;padding:28px 0;align-items:center !important;margin:0 auto !important;box-sizing:border-box;}
+.hero#home .hero-copy {width:100% !important;max-width:none !important;min-width:0;padding:0 !important;}
+.hero#home h1 {color:#fff;font-size:clamp(30px,3.4vw,48px) !important;line-height:1.12 !important;margin:12px 0;min-height:2.24em;letter-spacing:-1px !important;}
+.hero#home h2 {color:#fff;font-style:italic;font-size:clamp(18px,1.8vw,25px) !important;margin:0 0 12px;}
+.hero#home .eyebrow {color:#54b4ff;font-size:12px;letter-spacing:1.5px;}
+.hero#home .hero-copy > p:not(.eyebrow) {color:#d5e5f5;font-size:16px;line-height:1.55 !important;min-height:4.65em;}
+.hero#home .hero-photo {position:relative !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:16/9;max-height:350px;min-width:0;border-radius:14px;background:#091c32;overflow:hidden;}
+.hero#home .hero-photo img {width:100% !important;height:100% !important;object-fit:contain !important;transform:none !important;transition:none !important;animation:none !important;}
+.hero#home .btn-primary {background:#118bea !important;color:#fff !important;border-color:#118bea !important;box-shadow:none;}
+.hero#home .btn-outline {color:#fff;background:#13283f;border-color:#91b5d8;}
+.hero#home .slider-controls > button {color:#fff;border-color:#7893ad;background:#13283f;}
+.hero#home .dot {background:#60788f;}.hero#home .dot.active {background:#118bea;}
+.hero#home .hero-actions {flex-wrap:wrap;gap:10px;margin-top:18px;}
+@media(max-width:800px){.hero#home .hero-content {grid-template-columns:minmax(0,1fr);gap:20px;min-height:0 !important;width:calc(100% - 36px) !important;padding:24px 0;}.hero#home .hero-photo {max-width:620px;justify-self:center;}.hero#home h1 {font-size:clamp(28px,6vw,40px) !important;}.hero#home .hero-copy > p:not(.eyebrow) {min-height:4.65em;}}
