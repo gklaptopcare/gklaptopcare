@@ -37,3 +37,11 @@ LATEST UPDATE
 - Added a three-image hero slider (repair, performance upgrade, maintenance).
 - Added founder/team profiles for Lokesh Rathore and Raj Rathore using the two photos supplied by the site owner.
 - Slider and founder images are stored in the images folder.
+
+
+ONLINE ORDERING
+---------------
+- Customers can add accessories to an order list and send the list to GK Laptop Care on WhatsApp (+91 82249 50241).
+- Prices are shown as “Price on request” because product-specific prices were not supplied; confirm prices with the customer on WhatsApp.
+- Availability is shown as “Check availability”; update each product's stock label and price in index.html when confirmed.
+- This is WhatsApp-based order enquiry/checkout, not online payment or automatic inventory management.

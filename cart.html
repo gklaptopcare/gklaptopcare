@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review your GK Laptop Care accessories order and place it on WhatsApp.">
+  <title>Your Cart | GK Laptop Care</title>
+  <link rel="icon" href="images/logonew.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .checkout-wrap{max-width:850px;margin:55px auto;padding:0 20px}.checkout-panel{background:#fff;border:1px solid #e2eaf3;border-radius:18px;padding:28px;box-shadow:0 12px 35px rgba(20,45,75,.07)}
+    .checkout-panel h1{margin:0 0 8px;color:#14243a}.checkout-intro{color:#607087;margin:0 0 24px}.checkout-item{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 0;border-bottom:1px solid #e9eef4}.checkout-controls{display:flex;align-items:center;gap:10px}.checkout-controls button{border:1px solid #d5dfeb;background:#f7faff;border-radius:8px;padding:6px 11px;cursor:pointer}.checkout-controls .remove-item{border:0;background:transparent;color:#c0392b}.checkout-empty{padding:25px 0;color:#68788c}.checkout-form{display:grid;gap:14px;margin-top:26px}.checkout-form label{font-weight:600;color:#26384d}.checkout-form input,.checkout-form textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ccd8e5;border-radius:9px;font:inherit}.checkout-form textarea{min-height:85px;resize:vertical}.field-hint{display:block;margin-top:5px;color:#718198;font-size:12px;font-weight:400}.checkout-form input:invalid:not(:placeholder-shown),.checkout-form textarea:invalid:not(:placeholder-shown){border-color:#d9534f}.checkout-form input:focus,.checkout-form textarea:focus{outline:2px solid rgba(18,128,220,.16);border-color:#1682d9}.checkout-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}.checkout-actions button:disabled{opacity:.5;cursor:not-allowed}.checkout-note{font-size:13px;color:#68788c;margin-top:14px}.checkout-status{margin-top:18px;padding:14px;border-radius:10px;background:#eef8f1;color:#205b35}.checkout-return{display:inline-block;margin-top:12px}.order-status{margin-top:18px;padding:16px;border:1px solid #b9e5c8;background:#f0fff5;border-radius:12px;color:#175b32}.order-status p{margin:7px 0 13px;color:#365b45}.order-status .btn{border:0;cursor:pointer}@media(max-width:560px){.checkout-panel{padding:20px}.checkout-item{align-items:flex-start;flex-direction:column}.checkout-controls{width:100%;flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container topbar-inner"><span>📍 UG-3, Block B, Silver Mall, Indore</span><a href="tel:9617234256">☎ 96172 34256, 8224950241</a><span class="top-note">Professional <i>•</i> Reliable <i>•</i> Affordable</span></div></div>
+  <header class="header"><div class="container nav-wrap"><a class="brand" href="index.html" aria-label="GK Laptop Care home"><img src="images/logor.jpeg" alt="GK Laptop Care logo"></a><a class="btn btn-primary" href="index.html#accessories"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Continue Shopping</a></div></header>
+  <main class="checkout-wrap"><section class="checkout-panel"><h1>Your Shopping Cart</h1><p class="checkout-intro">Review your selected accessories, update quantities and submit your order to GK Laptop Care on WhatsApp.</p>
+    <p><strong>Items in cart: <span id="checkoutCount">0</span></strong></p><div id="checkoutItems"></div><p id="emptyCart" class="checkout-empty">Your cart is empty. Please go back and add an accessory.</p>
+    <form id="checkoutForm" class="checkout-form"><h2>Customer Details</h2>
+      <label>Full Name *<input name="customerName" type="text" autocomplete="name" required placeholder="Enter your name"></label>
+      <label>Mobile Number *<input name="customerPhone" id="customerPhone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9." required placeholder="Enter 10-digit mobile number"><small class="field-hint">Enter 10 digits, starting with 6, 7, 8 or 9.</small></label>
+      <label>Full Address *<textarea name="customerAddress" id="customerAddress" autocomplete="street-address" minlength="10" required placeholder="Enter your complete address (house / shop, street, area, city and PIN code)"></textarea><small class="field-hint">Address is required so we can confirm delivery or pickup details.</small></label>
+      <div class="checkout-actions"><button class="btn btn-whatsapp" id="placeOrderWhatsApp" type="submit" disabled><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Place Order on WhatsApp</button><a class="btn btn-primary" href="index.html#accessories">Add More Items</a></div>
+      <div id="orderStatus" class="order-status" role="status" aria-live="polite" hidden>
+        <strong id="orderStatusTitle">WhatsApp order message is ready.</strong>
+        <p id="orderStatusText">WhatsApp will open separately. Please tap Send there, then return to this checkout page.</p>
+        <a id="openWhatsAppFallback" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp</a>
+        <a id="returnToWebsite" class="btn btn-primary" href="index.html">Return to Website</a>
+        <button id="confirmWhatsAppSent" class="btn btn-primary" type="button">I've sent the WhatsApp message</button>
+      </div>
+      <p class="checkout-note">No online payment is collected on this website. Final price, stock and delivery/pickup details will be confirmed by our team on WhatsApp. This checkout page will remain open while WhatsApp opens in a separate tab.</p>
+    </form>
+  </section></main>
+  <footer class="footer"><div class="container footer-grid"><div class="footer-brand"><img src="images/logor.jpeg" alt="GK Laptop Care"><p>Repair • Upgrade • Accessories</p></div><div><h4>Quick Links</h4><a href="index.html#services">Services</a><a href="index.html#about">About Us</a><a href="index.html#contact">Contact</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></div><div><h4>Contact</h4><p>UG-3, Block B, Silver Mall, Indore</p><a href="tel:9617234256">+91 96172 34256</a><a href="mailto:gklaptopcare@gmail.com">gklaptopcare@gmail.com</a></div></div><div class="copyright"><div class="container">Copyright © 2027 GK Laptop Care. All rights reserved.</div></div></footer>
+  <script src="js/script.js"></script>
+</body></html>
