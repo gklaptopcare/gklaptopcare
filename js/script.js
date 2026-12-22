@@ -3,6 +3,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const slides = [
     {
+      eyebrow: "HOME SERVICE • PICKUP & DROP",
+      title: "Laptop Repair at Your Doorstep",
+      subtitle: "Pickup. Repair. Return.",
+      text: "Convenient laptop repair with pickup and drop in Indore. Contact us for availability and service charges.",
+      image: "images/slider-gk-doorstep.webp"
+    },
+    {
       eyebrow: "FAST • PROFESSIONAL • TRUSTED",
       title: "Expert Laptop Repair",
       subtitle: "Careful service. Reliable results.",
@@ -15,13 +22,6 @@ document.addEventListener("DOMContentLoaded", function () {
       subtitle: "Upgrade your laptop today.",
       text: "Explore SSD and RAM upgrade options to help your laptop run more smoothly.",
       image: "images/slider-upgrade.webp"
-    },
-    {
-      eyebrow: "HOME SERVICE • PICKUP & DROP",
-      title: "Laptop Repair at Your Doorstep",
-      subtitle: "Pickup. Repair. Return.",
-      text: "Convenient laptop repair with pickup and drop in Indore. Contact us for availability and service charges.",
-      image: "images/slider-gk-doorstep.webp"
     }
   ];
 
@@ -114,6 +114,46 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Keep anchor destinations clear of the sticky header and track the current section.
+  if (nav) {
+    const header = document.querySelector('.header');
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)))
+      .filter(Boolean).sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    const setActive = id => links.forEach(link => {
+      const active = link.hash === '#' + id;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    const offset = () => header && ['sticky', 'fixed'].includes(getComputedStyle(header).position)
+      ? Math.ceil(header.getBoundingClientRect().height) + 12 : 12;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const gap = offset();
+      document.documentElement.style.setProperty('--anchor-offset', gap + 'px');
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= gap + 3) current = section;
+      }
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) current = sections[sections.length - 1];
+      if (current) setActive(current.id);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    if (header && 'ResizeObserver' in window) new ResizeObserver(schedule).observe(header);
+    update();
+    const initial = document.getElementById(location.hash.slice(1));
+    if (initial) window.addEventListener('load', () => {
+      update();
+      initial.scrollIntoView({ behavior: 'instant', block: 'start' });
+      schedule();
+    }, { once: true });
+  }
+
   // Back-to-top button: appear after scrolling and smoothly return to page top.
   const backToTop = document.getElementById("backToTop");
 
@@ -142,10 +182,10 @@ document.addEventListener("DOMContentLoaded", function () {
 // Accessories cart: persist selections and provide a dedicated checkout page.
 const CART_KEY = "gkLaptopCareCart";
 function readCart() {
-  try { return JSON.parse(localStorage.getItem(CART_KEY) || "{}"); }
+  try { return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(CART_KEY) || "{}") || {}).filter(([,q]) => Number(q) >= 1).map(([name,q]) => [name, Math.min(10, Math.floor(Number(q)))])); }
   catch (_) { return {}; }
 }
-function writeCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+function writeCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); window.dispatchEvent(new Event("gk-cart-change")); }
 
 const addButtons = document.querySelectorAll(".add-to-cart");
 
@@ -210,7 +250,7 @@ function updateOrderSummary(cart) {
   });
 }
 
-function showInlineCartSuccess(button, productName) {
+function showInlineCartSuccess(button, productName, limit = false) {
   const card = button.closest(".accessory-card");
   if (!card) return;
   let message = card.querySelector(".product-add-success");
@@ -221,7 +261,7 @@ function showInlineCartSuccess(button, productName) {
     message.setAttribute("aria-live", "polite");
     button.insertAdjacentElement("afterend", message);
   }
-  message.textContent = "✓ " + productName + " has been added to your cart successfully!";
+  message.textContent = limit ? "Maximum 10 units allowed per product." : "✓ " + productName + " has been added to your cart successfully!";
   message.classList.remove("show");
   requestAnimationFrame(() => message.classList.add("show"));
   window.clearTimeout(message._hideTimer);
@@ -232,10 +272,26 @@ updateOrderSummary(readCart());
 
 const clearCartButton = document.getElementById("clearCartBtn");
 if (clearCartButton) {
+  const dialog = document.getElementById("clearCartDialog");
+  const feedback = document.getElementById("clearCartFeedback");
+  let feedbackTimer;
   clearCartButton.addEventListener("click", () => {
+    if (!dialog || dialog.open || !Object.values(readCart()).some(q => Number(q) > 0)) return;
+    dialog.returnValue = "cancel";
+    dialog.showModal();
+  });
+  if (dialog) dialog.addEventListener("close", () => {
+    if (dialog.returnValue !== "clear") return;
     writeCart({});
     updateOrderSummary({});
     document.querySelectorAll(".product-add-success").forEach(el => el.remove());
+    document.querySelector(".order-cart a[href='cart.html']")?.focus({preventScroll:true});
+    if (feedback) {
+      feedback.hidden = false;
+      feedback.textContent = "✓ Your cart has been empty successfully.";
+      window.clearTimeout(feedbackTimer);
+      feedbackTimer = window.setTimeout(() => { feedback.hidden = true; feedback.textContent = ""; }, 3500);
+    }
   });
 }
 
@@ -243,7 +299,8 @@ addButtons.forEach(button => {
   button.addEventListener("click", () => {
     const cart = readCart();
     const name = button.dataset.product;
-    cart[name] = (cart[name] || 0) + 1;
+    if (Number(cart[name] || 0) >= 10) { showInlineCartSuccess(button, name, true); return; }
+    cart[name] = Number(cart[name] || 0) + 1;
     writeCart(cart);
     updateOrderSummary(cart);
     const card = button.closest(".accessory-card");
@@ -265,6 +322,18 @@ if (cartItemsEl) {
   const orderStatus = document.getElementById("orderStatus");
   const returnLink = document.getElementById("returnToWebsite");
   let cart = readCart();
+  writeCart(cart);
+  const toast = document.getElementById("cartFeedback");
+  let toastTimer;
+  function notifyCart(message, target) {
+    clearTimeout(toastTimer);
+    toast.classList.remove("visible");
+    if (target) target.append(toast);
+    else cartItemsEl.before(toast);
+    toast.textContent = "✓ " + message;
+    toast.classList.add("visible");
+    toastTimer = setTimeout(() => toast.classList.remove("visible"), 3500);
+  }
 
   // Validate Indian mobile numbers as exactly 10 digits, beginning with 6-9.
   const phoneInput = document.getElementById("customerPhone");
@@ -289,6 +358,8 @@ if (cartItemsEl) {
   }
 
   function renderCheckout() {
+    toast.classList.remove("visible");
+    cartItemsEl.before(toast);
     cartItemsEl.innerHTML = "";
     const entries = Object.entries(cart).filter(([,qty]) => Number(qty) > 0);
     const count = entries.reduce((sum,[,qty]) => sum + Number(qty), 0);
@@ -299,14 +370,47 @@ if (cartItemsEl) {
       const row = document.createElement("div"); row.className = "checkout-item";
       const title = document.createElement("strong"); title.textContent = name;
       const controls = document.createElement("div"); controls.className = "checkout-controls";
+      const actionArea = document.createElement("div"); actionArea.className = "checkout-action-area";
       const minus = document.createElement("button"); minus.type = "button"; minus.textContent = "−"; minus.setAttribute("aria-label", "Decrease quantity");
       const number = document.createElement("span"); number.textContent = qty;
       const plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+"; plus.setAttribute("aria-label", "Increase quantity");
-      const remove = document.createElement("button"); remove.type = "button"; remove.className = "remove-item"; remove.textContent = "Remove";
-      minus.addEventListener("click",()=>{ cart[name] = Number(cart[name])-1; if(cart[name]<=0) delete cart[name]; writeCart(cart); renderCheckout(); });
-      plus.addEventListener("click",()=>{ cart[name] = Number(cart[name])+1; writeCart(cart); renderCheckout(); });
-      remove.addEventListener("click",()=>{ delete cart[name]; writeCart(cart); renderCheckout(); });
-      controls.append(minus,number,plus,remove); row.append(title,controls); cartItemsEl.append(row);
+      const remove = document.createElement("button"); remove.type = "button"; remove.className = "remove-item"; remove.innerHTML = '<i class="fa-solid fa-trash-can" aria-hidden="true"></i> Remove'; remove.setAttribute("aria-label", "Remove " + name);
+      minus.disabled = Number(qty) <= 1;
+      plus.disabled = Number(qty) >= 10;
+      minus.title = minus.disabled ? "Minimum quantity is 1" : "Decrease quantity";
+      plus.title = plus.disabled ? "Maximum quantity is 10" : "Increase quantity";
+      minus.addEventListener("click",()=>{
+        if (Number(cart[name]) <= 1) return;
+        cart[name] = Number(cart[name])-1; writeCart(cart); renderCheckout();
+        notifyCart(name + " quantity updated successfully to " + cart[name] + ".", cartItemsEl.children[entries.findIndex(([key]) => key === name)].querySelector(".checkout-action-area"));
+      });
+      plus.addEventListener("click",()=>{
+        if (Number(cart[name]) >= 10) return;
+        cart[name] = Number(cart[name])+1; writeCart(cart); renderCheckout();
+        notifyCart(name + " quantity updated successfully to " + cart[name] + ".", cartItemsEl.children[entries.findIndex(([key]) => key === name)].querySelector(".checkout-action-area"));
+      });
+      remove.addEventListener("click",()=>{
+        const dialog = document.getElementById("removeDialog");
+        document.getElementById("removeProductName").textContent = name;
+        dialog.returnValue = "cancel";
+        dialog.addEventListener("close", () => {
+          if (dialog.returnValue !== "remove") return;
+          delete cart[name]; writeCart(cart); renderCheckout();
+          notifyCart(name + " successfully removed from your cart.");
+          const next = cartItemsEl.querySelector(".remove-item");
+          if (next) next.focus({preventScroll:true});
+          else { emptyEl.tabIndex = -1; emptyEl.focus({preventScroll:true}); }
+          toast.scrollIntoView({block:"nearest", behavior:"smooth"});
+        }, {once:true});
+        dialog.showModal();
+      });
+      const product = document.createElement("div"); product.className = "cart-product";
+      const images = {"Laptop Chargers & Adapters":"charger","Keyboards":"keyboard","Mice & Wireless Combos":"mouse","Laptop Bags & Sleeves":"bag","Cables & Connectivity":"cables","Storage Devices":"storage","Cooling Pads & Stands":"cooling-pad","Headphones & Audio":"headphones"};
+      const imageKey = Object.prototype.hasOwnProperty.call(images,name) ? images[name] : (/headphone|headset|audio/i.test(name) ? "headphones" : null);
+      if(imageKey){ const img=document.createElement("img"); img.src="images/accessory-"+imageKey+".webp"; img.alt=""; product.append(img); }
+      else { const placeholder=document.createElement("span"); placeholder.className="cart-product-placeholder"; placeholder.textContent="▣"; product.append(placeholder); }
+      const details=document.createElement("div"); const note=document.createElement("small"); note.textContent="Price on request"; details.append(title,note); product.append(details);
+      controls.append(minus,number,plus,remove); actionArea.append(controls); row.append(product,actionArea); cartItemsEl.append(row);
     });
   }
 
@@ -319,6 +423,7 @@ if (cartItemsEl) {
     const data = new FormData(form);
     const phone = String(data.get("customerPhone") || "").trim();
     const address = String(data.get("customerAddress") || "").trim();
+    const email = String(data.get("customerEmail") || "").trim();
     if (!/^[6-9]\d{9}$/.test(phone)) {
       const field = document.getElementById("customerPhone");
       field.setCustomValidity("Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.");
@@ -334,7 +439,7 @@ if (cartItemsEl) {
       return;
     }
     const lines = entries.map(([name,qty]) => `- ${name} x ${qty}`);
-    const message = `Hello GK Laptop Care, I would like to place an order / check availability for:\n${lines.join("\n")}\n\nCustomer details:\nName: ${data.get("customerName")}\nPhone: ${phone}\nAddress: ${address}\n\nPlease confirm final prices, availability and delivery/pickup details.`;
+    const message = `Hello GK Laptop Care, I would like to place an order / check availability for:\n${lines.join("\n")}\n\nCustomer details:\nName: ${data.get("customerName")}\nPhone: ${phone}${email ? `\nEmail: ${email}` : ""}\nAddress: ${address}\n\nPlease confirm final prices, availability and delivery/pickup details.`;
     const whatsappUrl = `https://wa.me/918224950241?text=${encodeURIComponent(message)}`;
 
     // Open synchronously from the submit gesture to reduce popup blocking.

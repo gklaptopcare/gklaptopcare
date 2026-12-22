@@ -4,14 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="GK Laptop Care - Laptop repair, upgrades and accessories at UG-3,Block B,Silver Mall, Indore.">
-  <title>GK Laptop Care | Laptop Repair & Accessories in Indore</title>
-  <link rel="icon" href="images/logonew.svg" type="image/svg+xml">
+  <title>GK Laptop Care – Laptop Repair &amp; Accessories in Indore</title>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=google-blue-1">
+  <link rel="stylesheet" href="css/style.css?v=empty-cart-2">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 </head>
 <body>
   <div class="topbar">
@@ -34,9 +39,9 @@
         <a class="nav-link" href="#accessories">Accessories</a>
         <a class="nav-link" href="#about">About Us</a>
         <a class="nav-link" href="#why-us">Why Us</a>
-        <a class="nav-link" href="#reviews">Reviews</a>
         <a class="nav-link" href="#contact">Contact Us</a>
       </nav>
+      <a class="header-cart" href="cart.html" aria-label="Shopping cart, 0 items"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="19" cy="20" r="1.5"/></svg><span class="header-cart-count" aria-hidden="true" hidden></span></a>
       <a class="btn btn-whatsapp nav-cta" href="https://wa.me/918224950241" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
     </div>
   </header>
@@ -45,10 +50,10 @@
     <section class="hero" id="home">
       <div class="container hero-content">
         <div class="hero-copy">
-          <p class="eyebrow" id="slideEyebrow">FAST • PROFESSIONAL • TRUSTED</p>
-          <h1 id="slideTitle">Expert Laptop Repair</h1>
-          <h2 id="slideSubtitle">Careful service. Reliable results.</h2>
-          <p id="slideText">From screen and keyboard issues to motherboard diagnosis, get help for your laptop with GK Laptop Care.</p>
+          <p class="eyebrow" id="slideEyebrow">HOME SERVICE • PICKUP & DROP</p>
+          <h1 id="slideTitle">Laptop Repair at Your Doorstep</h1>
+          <h2 id="slideSubtitle">Pickup. Repair. Return.</h2>
+          <p id="slideText">Convenient laptop repair with pickup and drop in Indore. Contact us for availability and service charges.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">Book a Service <span>→</span></a>
             <a class="btn btn-outline" href="https://wa.me/919617234256" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Us</a>
@@ -64,7 +69,7 @@
           </div>
         </div>
         <div class="hero-photo">
-          <img id="slideImage" src="images/slider-repair.webp" alt="Laptop repair technician" width="1080" height="608" fetchpriority="high">
+          <img id="slideImage" src="images/slider-gk-doorstep.webp" alt="Laptop Repair at Your Doorstep" width="1080" height="608" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -214,7 +219,7 @@
         </div>
 
         <div class="order-cart" id="orderCart" aria-live="polite">
-          <div><h3>Your Order</h3><p id="cartSummary">No products added yet.</p></div>
+          <div><h3>Your Order</h3><p id="cartSummary">No products added yet.</p><div id="clearCartFeedback" class="clear-cart-feedback" role="status" aria-live="polite" hidden></div></div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="btn" id="clearCartBtn" type="button" hidden style="background:#fff;color:#c0392b;border:1px solid #e2b8b8;cursor:pointer"><i class="fa-solid fa-trash" aria-hidden="true"></i> Clear Cart</button><a class="btn btn-primary" href="cart.html"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> View Cart &amp; Checkout</a></div>
         </div>
 
@@ -378,7 +383,7 @@
 
   <footer class="footer">
     <div class="container footer-grid">
-      <div class="footer-brand"><img src="images/logor.jpeg" alt="GK Laptop Care"><p>Repair • Upgrade • Accessories</p></div>
+      <div class="footer-brand"><a href="#home" aria-label="GK Laptop Care home"><img src="images/logor.jpeg" alt="GK Laptop Care"></a><p>Repair • Upgrade • Accessories</p></div>
       <div><h4>Quick Links</h4><a href="#services">Services</a><a href="#about">About Us</a><a href="#why-us">Why Choose Us</a><a href="#contact">Contact</a><a href="terms-and-conditions.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions ↗</a><a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a></div>
       <div><h4>Contact</h4><p>UG-3,Block B,Silver Mall, Indore</p><a href="tel:9617234256">+91 96172 34256</a><a href="mailto:gklaptopcare@gmail.com">gklaptopcare@gmail.com</a></div>
       <div class="footer-social">
@@ -401,7 +406,15 @@
     <span aria-hidden="true">↑</span>
   </button>
   <a class="floating-whatsapp" href="https://wa.me/918224950241" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
-  <script src="js/script.js?v=4"></script>
+  <dialog id="clearCartDialog" class="clear-cart-dialog" aria-labelledby="clearCartTitle" aria-describedby="clearCartDescription">
+    <h2 id="clearCartTitle">Empty your cart?</h2>
+    <p id="clearCartDescription">Are you sure you want to remove all items from your cart?</p>
+    <form method="dialog" class="clear-cart-dialog-actions">
+      <button class="clear-cart-cancel" value="cancel" autofocus>Cancel</button>
+      <button class="clear-cart-confirm" value="clear">Yes, Empty Cart</button>
+    </form>
+  </dialog>
+  <script src="js/script.js?v=empty-cart-2"></script>
   <script src="js/reviews.js" defer></script>
   <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -472,5 +485,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+<script src="js/header-cart.js?v=2"></script>
 </body>
 </html>

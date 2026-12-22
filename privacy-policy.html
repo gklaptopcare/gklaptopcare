@@ -6,12 +6,17 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Learn how GK Laptop Care handles information you share through our website, contact form, email and other enquiry channels." name="description"/>
 <title>Privacy Policy | GK Laptop Care</title>
-<link href="images/logonew.svg" rel="icon" type="image/svg+xml"/>
+
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="css/style.css" rel="stylesheet"/>
+<link href="css/style.css?v=empty-cart-2" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 </head>
 <body>
 <div class="topbar"><div class="container topbar-inner">
@@ -33,7 +38,8 @@
 <a class="nav-link" href="index.html#why-us">Why Us</a>
 <a class="nav-link" href="index.html#contact">Contact Us</a>
 </nav>
-<a class="btn btn-whatsapp nav-cta" href="https://wa.me/918224950241" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+<a class="header-cart" href="cart.html" aria-label="Shopping cart, 0 items"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="19" cy="20" r="1.5"/></svg><span class="header-cart-count" aria-hidden="true" hidden></span></a>
+      <a class="btn btn-whatsapp nav-cta" href="https://wa.me/918224950241" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i> WhatsApp</a>
 </div>
 </header>
 <main class="policy-main">
@@ -103,7 +109,7 @@
 </main>
 <footer class="footer">
 <div class="container footer-grid">
-<div class="footer-brand"><img alt="GK Laptop Care" src="images/logor.jpeg"/><p>Repair • Upgrade • Accessories</p></div>
+<div class="footer-brand"><a href="index.html#home" aria-label="GK Laptop Care home"><img alt="GK Laptop Care" src="images/logor.jpeg"/></a><p>Repair • Upgrade • Accessories</p></div>
 <div><h4>Quick Links</h4><a href="index.html#services">Services</a><a href="index.html#about">About Us</a><a href="index.html#why-us">Why Choose Us</a><a href="index.html#contact">Contact</a><a href="terms-and-conditions.html" rel="noopener noreferrer" target="_blank">Terms &amp; Conditions ↗</a><a href="privacy-policy.html" rel="noopener noreferrer" target="_blank">Privacy Policy ↗</a></div>
 <div><h4>Contact</h4><p>UG-3,Block B,Silver Mall, Indore</p><a href="tel:9617234256">+91 96172 34256</a><a href="mailto:gklaptopcare@gmail.com">gklaptopcare@gmail.com</a></div>
 <div class="footer-social">
@@ -121,6 +127,10 @@
 </div>
 <div class="copyright"><div class="container">Copyright © 2027 GK Laptop Care. All rights reserved. <span>Designed for your device's better care.</span></div></div>
 </footer>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top">
+    <span aria-hidden="true">↑</span>
+  </button>
+  <a class="floating-whatsapp" href="https://wa.me/918224950241" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
 <script>
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
@@ -138,6 +148,24 @@
         });
       });
     }
+
+  // Back-to-top button: appear after scrolling and smoothly return to page top.
+  const backToTop = document.getElementById("backToTop");
+
+  if (backToTop) {
+    const updateBackToTop = () => {
+      backToTop.classList.toggle("visible", window.scrollY > 350);
+    };
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    updateBackToTop();
+
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   </script>
+<script src="js/header-cart.js?v=2"></script>
 </body>
 </html>
