@@ -576,7 +576,7 @@ nav a:hover,nav a.active {
   display: grid;
   grid-template-columns: 1.2fr 1fr 1.3fr 1.2fr;
   gap: 35px;
-  padding-bottom: 38px;
+  padding-bottom: 15px;
 }
 .footer-brand img {
   width: 210px;
@@ -1249,7 +1249,7 @@ nav a:hover,nav a.active {
   justify-content: space-between;
   gap: 22px;
   margin-top: 24px;
-  padding: 22px 25px;
+  padding: 10px 20px;
   border: 1px solid #dcecff;
   border-radius: 15px;
   background: linear-gradient(110deg,#eaf5ff,#f6faff);
@@ -1488,7 +1488,7 @@ nav a:hover,nav a.active {
 /* Reduce vertical spacing between all sections */
 .section {
   padding-top: 10px;
-  padding-bottom: 45px;
+  padding-bottom: 40px;
 }
 
 /* Reduce spacing in section headings */
@@ -1508,7 +1508,7 @@ nav a:hover,nav a.active {
 }
 
 .accessory-note {
-  margin-top: 18px;
+  margin-top: 10px;
 }
 
 /* Brands section */
@@ -1760,3 +1760,156 @@ nav a:hover,nav a.active {
 .hero#home .dot {background:#60788f;}.hero#home .dot.active {background:#118bea;}
 .hero#home .hero-actions {flex-wrap:wrap;gap:10px;margin-top:18px;}
 @media(max-width:800px){.hero#home .hero-content {grid-template-columns:minmax(0,1fr);gap:20px;min-height:0 !important;width:calc(100% - 36px) !important;padding:24px 0;}.hero#home .hero-photo {max-width:620px;justify-self:center;}.hero#home h1 {font-size:clamp(28px,6vw,40px) !important;}.hero#home .hero-copy > p:not(.eyebrow) {min-height:4.65em;}}
+
+
+/* Business statistics and testimonial carousel */
+.customer-care{background:#091c32;color:#fff}.customer-care h2{color:#fff}.customer-care .kicker,.customer-care h2 em{color:#55b6ff}.customer-care .section-heading p{color:#d5e5f5}.customer-promise-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.business-stats article{text-align:center;padding:26px 12px;border:1px solid #34516e;border-radius:14px;background:#122b45}.business-stats i{color:#55b6ff;font-size:30px}.business-stats strong{display:block;font-size:clamp(28px,4vw,42px);line-height:1.3;margin-top:12px;color:#fff}.business-stats h3{font-size:15px;color:#d5e5f5;margin:5px 0 0}.testimonial-carousel{overflow:hidden}.testimonial-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.testimonial-track::-webkit-scrollbar{display:none}.testimonial-card{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #dce8f5;border-radius:16px;padding:24px;overflow-wrap:anywhere}.testimonial-card>i{font-size:28px;color:#118bea}.testimonial-card>p{flex:1;color:#43566e;margin:16px 0 24px}.testimonial-person{display:flex;align-items:center;gap:12px}.testimonial-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e8f3ff;color:#087cda;flex-shrink:0}.testimonial-person small{display:block;color:#52647a}.testimonial-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:22px}.testimonial-controls button{border:1px solid #b6d2eb;border-radius:24px;background:#fff;color:#126ab3;padding:8px 14px;cursor:pointer;font:inherit}.google-review-card{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:28px;border:1px solid #dce8f5;border-radius:18px;background:#f4f8ff}.google-word{font-size:34px;font-weight:700;letter-spacing:-2px}.google-word span:nth-child(1),.google-word span:nth-child(4){color:#4285f4}.google-word span:nth-child(2),.google-word span:nth-child(6){color:#ea4335}.google-word span:nth-child(3){color:#fbbc05}.google-word span:nth-child(5){color:#34a853}.google-review-copy{flex:1;min-width:200px}.google-review-copy h3,.google-review-copy p{margin:0}.google-stars{font-size:25px;color:#987000}.google-review-actions{display:grid;gap:10px}.google-review-card small{color:#52647a}#reviews,#testimonials,#happy-customers{scroll-margin-top:110px}@media(max-width:850px){.customer-promise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.testimonial-card{flex-basis:calc((100% - 20px)/2)}}@media(max-width:520px){.testimonial-card{flex-basis:100%}.google-review-actions{width:100%}.google-review-card{padding:20px;gap:16px}}
+
+/* Google reviews: accessible blue brand styling */
+#reviews .google-review-card {
+  background: linear-gradient(135deg, #eef6ff, #f8fbff);
+  border: 1px solid #c9def2;
+  box-shadow: 0 8px 24px rgba(9, 28, 50, .06);
+}
+#reviews .google-stars {
+  color: #0874c9;
+  font-size: 28px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+#reviews .google-review-actions .btn-outline,
+#reviews .google-review-actions .btn-outline:visited {
+  color: #075da5;
+  background: #fff;
+  border: 1px solid #1683d5;
+  text-shadow: none;
+  opacity: 1;
+}
+#reviews .google-review-actions .btn-outline:hover {
+  color: #fff;
+  background: #075da5;
+  border-color: #075da5;
+}
+#reviews .google-review-actions .btn:focus-visible {
+  outline: 3px solid #0874c9;
+  outline-offset: 3px;
+}
+#reviews .google-review-actions .btn { text-align: center; }
+
+/* Google review buttons: side by side on desktop */
+#reviews .google-review-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:stretch; }
+#reviews .google-review-actions .btn { width:100%; min-width:0; padding:14px 16px; white-space:normal; display:flex; align-items:center; justify-content:center; }
+#reviews .google-review-actions small { grid-column:1 / -1; text-align:right; }
+@media(max-width:850px) { #reviews .google-review-actions { width:100%; } #reviews .google-review-actions small { text-align:left; } }
+@media(max-width:480px) { #reviews .google-review-actions { grid-template-columns:1fr; } }
+
+/* Compact Google review strip: logo, copy and stacked actions in one row. */
+#reviews.section { padding-top: 20px; padding-bottom: 20px; }
+#reviews .google-review-card { display:grid; grid-template-columns:auto minmax(0,1fr) minmax(220px,260px); align-items:center; gap:24px; padding:20px 26px; }
+#reviews .google-review-copy { min-width:0; }
+#reviews .google-review-copy h3 { font-size:19px; }
+#reviews .google-stars { font-size:25px; line-height:1.4; }
+#reviews .google-review-actions { width:100%; grid-template-columns:minmax(0,1fr); gap:8px; }
+#reviews .google-review-actions .btn { padding:10px 14px; min-height:44px; }
+#reviews .google-review-actions small { text-align:center; font-size:12px; }
+@media(max-width:760px) {
+ #reviews .google-review-card { grid-template-columns:auto minmax(0,1fr); gap:12px 18px; padding:16px; }
+ #reviews .google-review-actions { grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #reviews .google-word { font-size:28px; }
+}
+@media(max-width:440px) {
+ #reviews .google-review-card { grid-template-columns:1fr; gap:10px; }
+ #reviews .google-review-actions { grid-template-columns:1fr; }
+}
+
+/* Compact About section: smaller portraits, unchanged aspect ratios. */
+#about.about-section { padding-top: 10px; padding-bottom: 10px; }
+#about .section-heading { margin-bottom: 12px; }
+#about .section-heading h2 { font-size: clamp(25px, 3vw, 36px); }
+#about .section-heading p { margin-top: 6px; }
+#about .about-intro { max-width: 950px; margin: 0 auto 18px; }
+#about .about-intro p { line-height: 1.55; }
+#about .team-grid { max-width: 1100px; gap: 18px; }
+#about .team-card { display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); align-items: center; height: auto; }
+#about .team-card img { width: 100%; height: 190px; object-fit: contain; object-position: center; border-radius: 0; }
+#about .team-info { padding: 14px; text-align: left; min-width: 0; }
+#about .team-info h3 { font-size: 19px; }
+#about .team-info p:last-child { line-height: 1.5; }
+@media (max-width: 900px) {
+  #about .team-grid { grid-template-columns: minmax(0, 1fr); max-width: 620px; gap: 12px; }
+  #about .team-card img { height: 160px; }
+}
+@media (max-width: 420px) {
+  #about .team-card { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); }
+  #about .team-card img { height: 130px; }
+  #about .team-info { padding: 10px; }
+  #about .team-info h3 { font-size: 17px; }
+}
+
+/* Testimonial arrows centered beside the cards; no bottom controls. */
+#testimonials .testimonial-slider-shell { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:12px; }
+#testimonials .testimonial-carousel { min-width:0; }
+#testimonials .testimonial-arrow { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid #b6d2eb; border-radius:50%; background:#fff; color:#087cda; font-size:19px; line-height:1; cursor:pointer; transition:background .2s,color .2s; }
+#testimonials .testimonial-arrow:hover { background:#087cda; color:#fff; }
+#testimonials .testimonial-arrow:focus-visible { outline:3px solid #087cda; outline-offset:3px; }
+@media(max-width:520px) { #testimonials .testimonial-slider-shell { grid-template-columns:34px minmax(0,1fr) 34px; gap:6px; } #testimonials .testimonial-arrow { width:34px; height:38px; font-size:16px; } #testimonials .testimonial-card { padding:16px; } }
+
+/* Compact business statistics — scoped to Our Journey only. */
+#happy-customers.section { padding: 22px 0 24px; }
+#happy-customers .section-heading { margin: 0 auto 14px; }
+#happy-customers .section-heading .kicker { margin: 0 0 4px; font-size: 11px; }
+#happy-customers .section-heading h2 { font-size: clamp(23px, 2.5vw, 32px); line-height: 1.2; margin: 0; }
+#happy-customers .section-heading p { margin: 5px auto 0; font-size: 12px; line-height: 1.4; }
+#happy-customers .business-stats { gap: 12px; }
+#happy-customers .business-stats article { display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-rows: auto auto; align-items: center; column-gap: 12px; row-gap: 2px; padding: 12px 14px; text-align: left; border-radius: 10px; }
+#happy-customers .business-stats i { grid-row: 1 / 3; font-size: 25px; }
+#happy-customers .business-stats strong { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; margin: 0; }
+#happy-customers .business-stats h3 { font-size: 13px; line-height: 1.3; margin: 0; }
+@media(max-width:520px) {
+ #happy-customers.section { padding: 18px 0; }
+ #happy-customers .business-stats { gap: 8px; }
+ #happy-customers .business-stats article { padding: 10px 8px; column-gap: 7px; }
+ #happy-customers .business-stats i { font-size: 18px; }
+ #happy-customers .business-stats h3 { font-size: 12px; }
+}
+
+/* Compact testimonials: preserve natural text height and side navigation. */
+#testimonials.section { padding: 24px 0; }
+#testimonials .section-heading { margin: 0 auto 16px; }
+#testimonials .section-heading .kicker { margin: 0 0 4px; font-size: 11px; }
+#testimonials .section-heading h2 { font-size: clamp(23px, 2.5vw, 32px); line-height: 1.2; margin: 0; }
+#testimonials .testimonial-card { padding: 14px 18px; border-radius: 12px; }
+#testimonials .testimonial-card > i { font-size: 20px; line-height: 1; }
+#testimonials .testimonial-card > p { font-size: 15px; line-height: 1.45; margin: 8px 0 12px; }
+#testimonials .testimonial-person { gap: 9px; line-height: 1.35; }
+#testimonials .testimonial-person strong { font-size: 14px; }
+#testimonials .testimonial-person small { font-size: 12px; }
+#testimonials .testimonial-avatar { width: 32px; height: 32px; font-size: 13px; }
+@media (max-width: 520px) {
+  #testimonials.section { padding: 18px 0; }
+  #testimonials .section-heading { margin-bottom: 12px; }
+  #testimonials .testimonial-card { padding: 12px; }
+}
+
+/* Compact contact section: preserve one field per row. */
+#contact.contact-section { padding-block: 30px; }
+#contact .contact-grid { gap: 36px; }
+#contact .contact-copy > p { line-height: 1.55; }
+#contact .contact-detail { margin-top: 14px; gap: 12px; }
+#contact .contact-detail > span { width: 36px; height: 36px; flex-shrink: 0; font-size: 17px; }
+#contact .contact-form { padding: 20px 24px; }
+#contact .contact-form h3 { margin: 0 0 10px; }
+#contact .contact-form label { margin: 7px 0 4px; line-height: 1.4; }
+#contact .contact-form input:not([type="hidden"]):not([name="_honey"]),
+#contact .contact-form select { box-sizing: border-box; height: 38px; padding: 7px 11px; }
+#contact .contact-form textarea { box-sizing: border-box; height: 76px; min-height: 76px; padding: 8px 11px; }
+#contact .submit-btn { margin-top: 10px; min-height: 40px; padding-block: 9px; }
+#contact .form-note { margin-top: 7px; }
+@media (max-width: 768px) {
+  #contact.contact-section { padding-block: 24px; }
+  #contact .contact-grid { gap: 20px; }
+  #contact .contact-form { padding: 16px; }
+  #contact .contact-form input:not([type="hidden"]):not([name="_honey"]),
+  #contact .contact-form select { height: 44px; font-size: 16px; }
+  #contact .contact-form textarea { font-size: 16px; }
+}
